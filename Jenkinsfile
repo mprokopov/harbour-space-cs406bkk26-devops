@@ -15,6 +15,11 @@ pipeline {
                 sh 'go version'
             }
         }
+        stage('Unit testing') }
+            steps {
+                sh 'go test ./...'
+            }
+        }
         stage('Build') {
             steps {
                 sh 'go build -o main main.go'
