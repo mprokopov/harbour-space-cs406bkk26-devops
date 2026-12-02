@@ -15,7 +15,7 @@ pipeline {
                 sh 'go version'
             }
         }
-        stage('Unit testing') }
+        stage('Unit testing') {
             steps {
                 sh 'go test ./...'
             }
