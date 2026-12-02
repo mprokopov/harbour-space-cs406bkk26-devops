@@ -6,10 +6,12 @@ pipeline {
     }
 
     stages {
-        stage('Build') {
+        stage('Version') {
             steps {
                 sh 'go version'
             }
+        }
+        stage('Build') {
             steps {
                 sh 'go build -o main main.go'
             }
