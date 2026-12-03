@@ -26,8 +26,19 @@ pipeline {
             }
         }
         stage('Deploy') {
-            steps {
-                sh 'scp -o StrictHostKeyChecking=accept-new ./main laborant@target:'
+            steps {                
+              withCredentials([
+                sshUserPrivateKey(credentialsId: 'my-ssh-key-id',
+                              keyFileVariable: 'KEYFILE',
+                              usernameVariable: 'SSH_USER')
+             ]) {
+              sh '''
+                scp -i "$KEYFILE" \
+                    -o StrictHostKeyChecking=accept-new \
+                    -o IdentitiesOnly=yes \
+                    ./main "$SSH_USER@target:"
+                '''
+             }
             }
         }
     }
