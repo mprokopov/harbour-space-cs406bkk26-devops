@@ -27,7 +27,7 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-                sh 'scp -o StrictHostKeyChecking=accept-new ./main target:'
+                sh 'scp -o StrictHostKeyChecking=accept-new ./main laborant@target:'
             }
         }
     }
