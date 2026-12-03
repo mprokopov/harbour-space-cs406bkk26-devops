@@ -14,11 +14,10 @@ type Simple struct {
 }
 
 func SimpleFactory(host string) Simple {
-    return Simple{"Hello", "World", host}
+    return Simple{"Hello", "Students", host}
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
-    // Simple{"Hello", "Students Again 2!", r.Host}
     simple := SimpleFactory(r.Host) // refactored code
 
     jsonOutput, _ := json.Marshal(simple)
