@@ -41,5 +41,27 @@ pipeline {
              }
             }
         }
+        stage('Run') {
+            steps {
+                withCredentials([
+                    sshUserPrivateKey(credentialsId: 'my-ssh-key-id',
+                                      keyFileVariable: 'KEYFILE',
+                                      usernameVariable: 'SSH_USER')
+                ]) {
+                    sh '''
+                        ssh -i "$KEYFILE" \
+                            -o StrictHostKeyChecking=accept-new \
+                            -o IdentitiesOnly=yes \
+                            "$SSH_USER@target" '
+                                sudo cp /tmp/app.service /etc/systemd/system/app.service &&
+                                sudo systemctl daemon-reload &&
+                                sudo systemctl enable app.service &&
+                                sudo systemctl restart app.service &&
+                                sudo systemctl status app.service
+                            '
+                    '''
+                }
+            }
+        }
     }
 }
