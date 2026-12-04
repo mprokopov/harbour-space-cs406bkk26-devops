@@ -36,8 +36,13 @@ pipeline {
                 scp -i "$KEYFILE" \
                     -o StrictHostKeyChecking=accept-new \
                     -o IdentitiesOnly=yes \
-                    ./main "$SSH_USER@target:"
-                '''
+                    ./main "$SSH_USER@target:" &&
+                
+                scp -i "$KEYFILE" \
+                    -o StrictHostKeyChecking=accept-new \
+                    -o IdentitiesOnly=yes \
+                    ./app.service "$SSH_USER@target:/tmp/app.service"
+                '''                  
              }
             }
         }
