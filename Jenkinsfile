@@ -33,7 +33,7 @@ pipeline {
                               usernameVariable: 'SSH_USER')
              ]) {
               sh '''
-                ansible-playbook --inventory hosts.ini playbook.yml
+                ansible-playbook --inventory hosts.ini --private-key=$KEYFILE --user=$SSH_USER playbook.yml
                 '''                  
              }
             }
