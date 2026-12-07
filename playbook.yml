@@ -1,0 +1,23 @@
+# playbook.yml
+- hosts: all
+  tasks:
+    - name: Copy the artifact
+      copy:
+        src: main
+        dest: /home/laborant/main
+        mode: '0755'      # without this, the binary lands non-executable
+
+    - name: Create a unit file
+      become: True        # writing under /etc requires root
+      copy:
+        src: app.service
+        dest: /etc/systemd/system/app.service
+      notify: Restart app.service
+
+    - name: Ensure the service is running
+      become: True
+      ansible.builtin.systemd:
+        name: app.service
+        daemon_reload: true
+        state: started
+        enabled: true
