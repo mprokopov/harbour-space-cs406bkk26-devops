@@ -37,7 +37,7 @@ pipeline {
                             -o StrictHostKeyChecking=accept-new \
                             -o IdentitiesOnly=yes \
                             "$SSH_USER@target" '
-                                sudo systemctl stop app.service
+                                sudo systemctl stop app.service || true
                             ' &&
                 scp -i "$KEYFILE" \
                     -o StrictHostKeyChecking=accept-new \
