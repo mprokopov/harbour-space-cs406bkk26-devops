@@ -25,17 +25,9 @@ pipeline {
                 sh 'go build -o main main.go'
             }
         }
-        stage('Deploy') {
+        stage('Docker Image Build') {
             steps {                
-              withCredentials([
-                sshUserPrivateKey(credentialsId: 'my-ssh-key-id',
-                              keyFileVariable: 'KEYFILE',
-                              usernameVariable: 'SSH_USER')
-             ]) {
-              sh '''
-                ansible-playbook --inventory hosts.ini --private-key=$KEYFILE --user=$SSH_USER playbook.yml
-                '''                  
-             }
+               sh 'docker build .'
             }
         }
     }
