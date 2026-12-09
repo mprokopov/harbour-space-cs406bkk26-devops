@@ -40,15 +40,21 @@ pipeline {
             }
         }
         stage('Docker Deployment') {
-            steps {
-                sh '''
-                    ssh -o StrictHostKeyChecking=no laborant@docker "
+    steps {
+        withCredentials([sshUserPrivateKey(credentialsId: 'docker-ssh-credentials',
+                                           keyFileVariable: 'SSH_KEY',
+                                           usernameVariable: 'SSH_USER')]) {
+            sh '''
+                ssh -i "$SSH_KEY" \
+                    -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+                    "$SSH_USER@docker" "
                         echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com \
-                        -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin && \
+                            -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin && \
                         docker run -d --rm --name myapp registry.iximiuz.com/myapp
                     "
-                   '''
-            }
+            '''
         }
+    }
+}
     }
 }
