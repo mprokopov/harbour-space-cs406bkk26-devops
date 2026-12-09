@@ -25,9 +25,10 @@ pipeline {
                 sh 'go build -o main main.go'
             }
         }
-        stage('Docker Image Build') {
+        stage('Docker Image Build and Push') {
             steps {                
-               sh 'docker build .'
+               sh 'docker build . --tag registry.iximiuz.com/myapp'
+               sh 'docker push registry.iximiuz.com/myapp'
             }
         }
     }
