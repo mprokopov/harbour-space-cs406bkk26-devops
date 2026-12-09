@@ -26,9 +26,13 @@ pipeline {
             }
         }
         stage('Docker Image Build and Push') {
-            steps {                
-               sh 'docker build . --tag registry.iximiuz.com/myapp'
-               sh 'docker push registry.iximiuz.com/myapp'
+            steps {              
+                script { 
+                 docker.withRegistry('https://registry.iximiuz.com', 'docker-registry-credentials') {
+                   sh 'docker build . --tag registry.iximiuz.com/myapp'
+                   sh 'docker push registry.iximiuz.com/myapp'
+                  }
+                }
             }
         }
     }
