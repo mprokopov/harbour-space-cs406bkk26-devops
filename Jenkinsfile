@@ -54,7 +54,7 @@ pipeline {
 
     echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin
 
-    docker run --publish 4444:4444 -d --rm --name myapp registry.iximiuz.com/myapp
+    docker run --publish 4444:4444 --detach --rm --name myapp registry.iximiuz.com/myapp
     "
             '''
         }
