@@ -9,6 +9,10 @@ pipeline {
         pollSCM('H/1 * * * *')
     }
 
+    environment {
+      DOCKER_REGISTRY_CREDENTIALS = credentials('docker-registry-credentials')
+    }
+
     stages {
         stage('Version') {
             steps {
@@ -26,13 +30,13 @@ pipeline {
             }
         }
         stage('Docker Image Build and Push') {
-            steps {              
-                script { 
-                 docker.withRegistry('https://registry.iximiuz.com', 'docker-registry-credentials') {
+            steps {     
+                   sh '''
+                    echo "$DOCKER_REGISTRY_CREDENTIALS_PSW" | docker login registry.iximiuz.com \
+                        -u "$DOCKER_REGISTRY_CREDENTIALS_USR" --password-stdin
+                   '''
                    sh 'docker build . --tag registry.iximiuz.com/myapp'
                    sh 'docker push registry.iximiuz.com/myapp'
-                  }
-                }
             }
         }
     }
