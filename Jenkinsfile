@@ -47,16 +47,15 @@ pipeline {
             sh '''
                 ssh -i "$SSH_KEY" \
                     -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-                    "$SSH_USER@docker" "
+            "$SSH_USER@docker" "
+    set -e
+    docker stop myapp 2>/dev/null || true
+    docker rm myapp 2>/dev/null || true
 
-                        docker stop myapp || true
-                        docker rm myapp || true
-                        
-                        echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com \
-                            -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin \
+    echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin
 
-                        && docker run --publish 4444:4444 -d --rm --name myapp registry.iximiuz.com/myapp
-                    "
+    docker run --publish 4444:4444 -d --rm --name myapp registry.iximiuz.com/myapp
+    "
             '''
         }
     }
