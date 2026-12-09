@@ -39,5 +39,16 @@ pipeline {
                    sh 'docker push registry.iximiuz.com/myapp'
             }
         }
+        stage('Docker Deployment') {
+            steps {
+                sh '''
+                    ssh docker "
+                        echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com \
+                        -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin && \
+                        docker run -d --rm --name myapp registry.iximiuz.com/myapp
+                    "
+                   '''
+            }
+        }
     }
 }
