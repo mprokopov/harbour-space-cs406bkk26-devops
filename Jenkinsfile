@@ -48,9 +48,13 @@ pipeline {
                 ssh -i "$SSH_KEY" \
                     -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
                     "$SSH_USER@docker" "
+
+                        docker stop myapp || true
+                        docker rm myapp || true
+                        
                         echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com \
                             -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin && \
-                        (docker stop myapp &&  docker rm myapp) || true
+
                         && docker run --publish 4444:4444 -d --rm --name myapp registry.iximiuz.com/myapp
                     "
             '''
