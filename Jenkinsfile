@@ -42,7 +42,7 @@ pipeline {
         stage('Docker Deployment') {
             steps {
                 sh '''
-                    ssh docker "
+                    ssh -o StrictHostKeyChecking=no docker "
                         echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com \
                         -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin && \
                         docker run -d --rm --name myapp registry.iximiuz.com/myapp
