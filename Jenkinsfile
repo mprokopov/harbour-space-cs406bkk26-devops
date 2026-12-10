@@ -9,10 +9,6 @@ pipeline {
         pollSCM('H/1 * * * *')
     }
 
-    environment {
-      DOCKER_REGISTRY_CREDENTIALS = credentials('docker-registry-credentials')
-    }
-
     stages {
         stage('Version') {
             steps {
@@ -31,32 +27,9 @@ pipeline {
         }
         stage('Docker Image Build and Push') {
             steps {     
-                   sh '''
-                    echo "$DOCKER_REGISTRY_CREDENTIALS_PSW" | docker login registry.iximiuz.com \
-                        -u "$DOCKER_REGISTRY_CREDENTIALS_USR" --password-stdin
-                   '''
-                   sh 'docker build . --tag registry.iximiuz.com/myapp'
-                   sh 'docker push registry.iximiuz.com/myapp'
+                   sh 'docker build . --tag ttl.sh/myapp'
+                   sh 'docker push ttl.sh/myapp'
             }
-        }
-        stage('Docker Deployment') {
-    steps {
-        withCredentials([sshUserPrivateKey(credentialsId: 'docker-ssh-credentials',
-                                           keyFileVariable: 'SSH_KEY',
-                                           usernameVariable: 'SSH_USER')]) {
-            sh '''
-                ssh -i "$SSH_KEY" \
-                    -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
-            "$SSH_USER@docker" "
-    set -e
-    docker stop myapp 2>/dev/null || true
-    docker rm myapp 2>/dev/null || true
-
-    echo $DOCKER_REGISTRY_CREDENTIALS_PSW | docker login registry.iximiuz.com -u $DOCKER_REGISTRY_CREDENTIALS_USR --password-stdin
-
-    docker run --publish 4444:4444 --detach --rm --name myapp registry.iximiuz.com/myapp
-    "
-            '''
         }
     }
 }
