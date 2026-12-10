@@ -34,7 +34,7 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
               withKubeConfig([credentialsId: 'kubernetes-token', serverUrl: 'https://kubernetes:6443']) {
-               sh 'kubectl apply -f pod.yaml'
+               sh 'kubectl apply --overwrite=true -f pod.yaml'
              }
            }
        }
