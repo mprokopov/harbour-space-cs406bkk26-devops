@@ -32,9 +32,11 @@ pipeline {
             }
         }
         stage('Deploy to Kubernetes') {
-            withKubeConfig([credentialsId: 'kubernetes-token', serverUrl: 'https://kubernetes']) {
-              sh 'kubectl apply -f pod.yaml'
-          }
-        }
+            steps {
+              withKubeConfig([credentialsId: 'kubernetes-token', serverUrl: 'https://kubernetes']) {
+               sh 'kubectl apply -f pod.yaml'
+             }
+           }
+       }
     }
 }
