@@ -11,6 +11,23 @@ spec:
     ports:
     - containerPort: 4444
     resources: {}
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 4444
+      initialDelaySeconds: 10
+      periodSeconds: 10
+      timeoutSeconds: 2
+      failureThreshold: 3
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 4444
+      initialDelaySeconds: 5
+      periodSeconds: 5
+      timeoutSeconds: 2
+      failureThreshold: 3
   dnsPolicy: ClusterFirst
   restartPolicy: Always
+  
 status: {}
