@@ -31,5 +31,10 @@ pipeline {
                    sh 'docker push ttl.sh/myapp'
             }
         }
+        stage('Deploy to Kubernetes') {
+            withKubeConfig([credentialsId: 'kubernetes-token', serverUrl: 'https://kubernetes']) {
+              sh 'kubectl apply -f pod.yaml'
+          }
+        }
     }
 }
