@@ -14,7 +14,7 @@ type Simple struct {
 }
 
 func SimpleFactory(host string) Simple {
-    return Simple{"Hello", "Something else", host}
+    return Simple{"Hello", "Something else", "Something else unexpected"}
 }
 
 func handler(w http.ResponseWriter, r *http.Request) {
