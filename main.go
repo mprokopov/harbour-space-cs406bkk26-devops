@@ -3,29 +3,32 @@ package main
 import (
     "encoding/json"
     "fmt"
+    "log"
     "net/http"
-
-    "github.com/prometheus/client_golang/prometheus"
-    "github.com/prometheus/client_golang/prometheus/promauto"
-    "github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
-var counter = promauto.NewCounter(prometheus.CounterOpts{
-    Name: "api_calls_total",
-    Help: "The total number of processed API calls",
-})
+type Simple struct {
+    Name        string
+    Description string
+    Url         string
+}
+
+func SimpleFactory(host string) Simple {
+    return Simple{"Hello", "Something else", host}
+}
 
 func handler(w http.ResponseWriter, r *http.Request) {
-    if r.URL.Path == "/" {
-        counter.Inc()        // skip favicon.ico and friends
-    }
-    jsonOutput, _ := json.Marshal(map[string]string{"hello": "world"})
+    simple := SimpleFactory(r.Host) // refactored code
+
+    jsonOutput, _ := json.Marshal(simple)
+
+    w.Header().Set("Content-Type", "application/json")
+
     fmt.Fprintln(w, string(jsonOutput))
 }
 
 func main() {
+    fmt.Println("Server started on port 4444")
     http.HandleFunc("/", handler)
-    http.Handle("/metrics", promhttp.Handler())   // exposes the metrics Prometheus scrapes
-    fmt.Println("Server :4444")
-    http.ListenAndServe(":4444", nil)
+    log.Fatal(http.ListenAndServe(":4444", nil))
 }
