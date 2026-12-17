@@ -26,3 +26,16 @@ jobs:
 
     - name: Test
       run: go test -v ./...
+    
+    - name: Deploy via scp
+      run: |
+        # Write the secret to a file with safe permissions BEFORE using it.
+        mkdir -p ~/.ssh
+        echo "${{ secrets.TARGET_SSH_KEY }}" > ~/.ssh/mykey
+        chmod 600 ~/.ssh/mykey
+
+        # Pre-populate known_hosts so ssh doesn't prompt — same lesson as Tutorial 5.
+        ssh-keyscan -H ${{ vars.TARGET_HOST }} >> ~/.ssh/known_hosts
+
+        scp -i ~/.ssh/mykey main laborant@${{ vars.TARGET_HOST }}:~
+      
